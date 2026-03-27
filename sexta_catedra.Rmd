@@ -1,0 +1,354 @@
+---
+title: "Repaso Unidad 1"
+subtitle: "Clase de Social Data Science"
+date: "`r Sys.Date()`"
+output:
+  xaringan::moon_reader:
+    css: ["xaringan_custom/xaringan-themer.css"]
+    lib_dir: libs
+    nature:
+      highlightStyle: github
+      highlightLines: true
+      countIncrementalSlides: false
+      beforeInit: "xaringan_custom/macros.js"
+    number_sections: true
+    seal: false
+---
+class: inverse, bottom, right
+
+```{r, include=FALSE,echo=FALSE,results='hide'}
+#install.packages("pagedown")
+#pagedown::chrome_print("cuarta_catedra.html",output="cuarta_catedra.pdf")
+```
+
+
+```{r setup, include=FALSE, cache = FALSE}
+
+library(dplyr)
+require("knitr")
+options(htmltools.dir.version = FALSE)
+pacman::p_load(RefManageR)
+ 
+```
+
+```{r eval=FALSE, echo=FALSE}
+# Correr esta línea para ejecutar
+rmarkdown::render('xaringan::moon_reader')
+```
+
+<!---
+About macros.js: permite escalar las imágenes como [:scale 50%](path to image), hay si que grabar ese archivo js en el directorio.
+.pull-left[<images/Conocimiento cívico.png>] 
+.pull-right[<images/Conocimiento cívico_graf.png>]
+
+--->
+
+# _Sexta Clase Social Data Science_
+## *Repaso Unidad 1*
+<br>
+<hr>
+### Docentes: Anais Herrera - Francisco Meneses
+### Ayudante: Ignacia Silva
+
+---
+# ¿Qué haremos hoy?
+
++ Cátedra
+  - Repaso Unidad 1
+  - Profundización Prueba T
+      - Tamaño de efecto
+  - Profundización Prueba $\chi^2$ 
+      - Frecuencias esperadas
+      - Tamaño de efecto
+
+<br>
+
++ Taller de repaso
+  - Guía de ejercicios
+
+---
+## Niveles de medición
+
+
+**Variables cualitativas o categóricas**
+- **Nominal**: Clasifica
+  - Ej. sexo, religión
+- **Ordinal**: Clasifica y ordena
+  - Ej. grupo socioeconómico, nivel de satisfacción
+  
+**Variables cuantitativas o numéricas**
+- **Intervalar o Escalar**: Clasifica, ordena y establece distancia
+  - Ej. puntaje SIMCE o PAES, año de nacimiento
+- **De razón:** Clasifica, ordena, establece distancia y permite indicar la ausencia total de la propiedad medida
+  - Ej. edad, ingresos
+
+
+> *¿Cómo identificarlo?* Debemos observar los valores posibles de la variable (las alternativas de respuesta)
+
+???
+
+Distintos niveles de medida hacen uso de distintas propiedades de los números al asignarlos a las variables
+
+En las variables intervalares Las categorías están ordenadas y la distancia entre ellas es igual (o conocida).
+
+La mayoría de los fenómenos no son intrinsecamente de un nivel de medida, depende de la operacionalización que decidamos. 
+
+---
+## El nivel de medida puede variar en función de cómo se formuló la pregunta...
+
+.center[
+
+<img src="images/ej_niveles_medicion.png"  width="100%">
+]
+
+---
+# Medidas de tendencia central y niveles de medida
+
+| Nivel de medida | Moda | Mediana | Media |
+|----------------|------|---------|-------|
+| Nominal        | <center>✔️   |         |       |
+| Ordinal        | <center>✔️   | <center>✔️      |       |
+| Intervalar o De razón     | <center>✔️   | <center>✔️      | <center>✔️    |
+
+---
+# Medidas de asociación (revisadas)
+
+**_Pruebas de hipótesis en función del nivel de medición._**
+
+|  | Nominal dicotómica | Nominal politómica | Ordinal | Intervalar |
+|----------------------------------------|---------|---------|------------|
+| **Nominal dicotómica**   | <center>Chi 2 |  |  |  |
+| **Nominal politómica**   | <center>Chi 2 | <center>Chi 2 |   |  |
+| **Ordinal**   | <center>Chi 2 | <center>Chi 2 | <center>Chi 2 |  |
+| **Intervalar**| <center>Prueba T |  |  | <center>Correlación de Pearson
+
+---
+# Medidas de asociación 
+
+**_Pruebas de hipótesis en función del nivel de medición._**
+
+|  | Nominal dicotómica | Nominal politómica | Ordinal | Intervalar |
+|----------------------------------------|---------|---------|------------|
+| **Nominal dicotómica**   | <center>Chi 2 / <br> *Correlación tetracórica* |  |  |  |
+| **Nominal politómica**   | <center>Chi 2 | <center>Chi 2 |   |  |
+| **Ordinal**   | <center>Chi 2 | <center>Chi 2 | <center>Chi 2 /<br> *Correlación Policórica*|  |
+| **Intervalar**| <center>Prueba T / <br> *Correlación biserial*| <center>*ANOVA* | <center> *Correlación poliserial*| <center>Correlación de Pearson
+
+---
+## Correspondencia entre hipótesis y técnicas de análisis
+
+**Hipótesis descriptivas**
+- Distribución de frecuencias  
+- Medidas de tendencia central (media, mediana, moda)
+  - Se sugieren Intervalos de confianza 
+
+
+**Hipótesis correlacionales**
+- Diferencia de medias (prueba T)  
+- Chi cuadrado
+- Correlación (R de Pearson)  
+
+
+**Hipótesis explicativas**
+- *Estudios experimentales*  
+- *Regresiones* 
+
+
+---
+class: inverse, middle, center, slideInRight
+
+# Profundización en pruebas de asociación: 
+
+# *Tamaños de efecto* 
+---
+## ¿Para qué nos sirve revisar el tamaño de efecto?
+
+> Significancia estadística = ¿existe evidencia de diferencia? 
+Tamaño de efecto = ¿qué tan grande es esa diferencia?
+
+El tamaño de efecto mide la **magnitud** real del fenómeno, no solo si existe.
+
+--
+
+### Ejemplo
+
+- Diferencia = 0.5 puntos → p < 0.001  
+- Diferencia = 10 puntos → p = 0.06  
+
+👉 ¿Cuál es más importante?
+
+---
+## Repasemos el tamaño de efecto en Correlación (r)...
+
+* Varía entre -1 y 1
+* Mientras más cercano a ±1, más fuerte es la relación  
+* Mientras más cercano a 0, más débil es
+
+--
+
+### Interpretación
+- r ~ 0.2 = pequeño
+- r ~ 0.3 = mediano
+- r ≥ 0.5 = grande
+
+--
+
+### Idea clave
+
+> La correlación puede ser significativa, pero eso no implica que sea fuerte o muy relevante
+
+---
+
+class: inverse, middle, center, slideInRight
+
+# Profundización prueba t: 
+
+# *Tamaño de efecto* 
+---
+
+## Tamaño de efecto en prueba t
+
+### ¿Qué estamos comparando?
+
+👉 Promedios entre dos grupos
+
+
+### Tamaño de efecto: d de Cohen
+
+$$
+d = \frac{\bar{x}_1 - \bar{x}_2}{s}
+$$
+
+---
+
+## Parámetros de interpretación
+
+No tiene un valor mínimo y máximo. El signo indica la dirección.
+
+- **d ~ 0.2** → efecto pequeño  
+- **d ~ 0.5** → efecto mediano  
+- **d ≥ 0.8** → efecto grande  
+
+--
+
+### Intuición
+
+> El d de Cohen indica cuántas **desviaciones estándar separan a los grupos**
+
+--
+
+### Visualización conceptual
+
+- d pequeño → distribuciones se superponen mucho
+- d grande → distribuciones más separadas  
+
+
+---
+
+class: inverse, middle, center, slideInRight
+
+# Profundización $\color{white}{\Large \chi^2}$: 
+
+# *Tamaño de efecto* 
+---
+
+## Tamaño de efecto en chi-cuadrado
+
+### ¿Qué estamos evaluando?
+
+👉 Asociación entre variables categóricas  
+
+
+### Tamaño de efecto: V de Cramér
+
+$$
+V = \sqrt{\frac{\chi^2}{n \cdot (k - 1)}}
+$$
+
+Donde:
+
+- χ² es el valor del estadístico Chi-cuadrado.
+- n es el total de observaciones.
+- k es el menor número entre las filas o columnas de la tabla.
+
+---
+
+## Parámetros de interpretación
+
+Su rango es de 0 a 1.
+
+- **V ~ 0.1** → asociación débil  
+- **V ~ 0.3** → asociación moderada  
+- **V ≥ 0.5** → asociación fuerte  
+
+--
+
+>  V = 0: No hay asociación entre las variables (son totalmente independientes).
+
+> V = 1: Indica una asociación perfecta entre las variables.
+
+--
+<br>
+
+### Clave
+
+* A diferencia de la prueba t, aquí no comparamos promedios, sino patrones de asociación.
+
+---
+class: inverse, middle, center, slideInRight
+
+# Profundización $\color{white}{\Large \chi^2}$: 
+
+# *Frecuencias esperadas* 
+---
+## ¿Qué estamos comparando en Chi cuadrado?
+
+👉 Frecuencias **observadas** vs **esperadas**
+
+--
+
+### Frecuencia esperada
+
+$$
+E_{ij} = \frac{(Total\ fila_i)(Total\ columna_j)}{N}
+$$
+
+--
+
+<br>
+* Las frecuencias esperadas representan lo que **esperaríamos observar si NO hubiera asociación** entre las variables
+
+---
+## ¿Cómo interpretar los resultados de Chi cuadrado? 
+
+* Se evalúa si la asociación es estadísticamente significativa.
+* Se revisan los valores observados y esperados.
+
+--
+
+### ¿De qué nos sirve observar los valores esperados?
+
+* Nos permiten observar cómo se distribuyen las diferencias entre grupos. 
+* Nos permite identificar qué grupo tiene valores más altos en cada celda.
+
+> Si las frecuencias observadas son muy distintas de las esperadas → hay evidencia de asociación
+
+---
+
+## Ejemplo 1
+
+|                | Baja percepción de desigualdad         | Alta percepción de desigualdad        | Total |
+|----------------|----------------|-----------------|-------|
+| NSE alto        | <center>30 *(25)*      | <center>20 *(25)*       |<center> 50    |
+| NSE bajo        | <center>20 *(25)*      | <center>30 *(25)*       | <center>50    |
+| **Total**      | <center>50             | <center>50              | <center>100   |
+
+---
+
+## Ejemplo 2
+
+|                | Alta motivación     | Baja motivación      | Total |
+|----------------|---------------------|----------------------|-------|
+| Asiste         | <center>40 *(30)*           | <center>20 *(30)*            | <center>60    |
+| No asiste      | <center>10 *(20)*           | <center>30 *(20)*            | <center>40    |
+| **Total**      |<center> 50                  | <center>50                   | <center>100   |

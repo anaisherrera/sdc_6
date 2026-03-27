@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Repaso Unidad 1</title>
+    <meta charset="utf-8" />
+    <meta name="date" content="2026-03-27" />
+    <script src="libs/header-attrs/header-attrs.js"></script>
+    <link rel="stylesheet" href="xaringan_custom/xaringan-themer.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+class: inverse, bottom, right
+
+
+
+
+
+
+
+
+&lt;!---
+About macros.js: permite escalar las imágenes como [:scale 50%](path to image), hay si que grabar ese archivo js en el directorio.
+.pull-left[&lt;images/Conocimiento cívico.png&gt;] 
+.pull-right[&lt;images/Conocimiento cívico_graf.png&gt;]
+
+---&gt;
+
+# _Sexta Clase Social Data Science_
+## *Repaso Unidad 1*
+&lt;br&gt;
+&lt;hr&gt;
+### Docentes: Anais Herrera - Francisco Meneses
+### Ayudante: Ignacia Silva
+
+---
+# ¿Qué haremos hoy?
+
++ Cátedra
+  - Repaso Unidad 1
+  - Profundización Prueba T
+      - Tamaño de efecto
+  - Profundización Prueba `\(\chi^2\)` 
+      - Frecuencias esperadas
+      - Tamaño de efecto
+
+&lt;br&gt;
+
++ Taller de repaso
+  - Guía de ejercicios
+
+---
+## Niveles de medición
+
+
+**Variables cualitativas o categóricas**
+- **Nominal**: Clasifica
+  - Ej. sexo, religión
+- **Ordinal**: Clasifica y ordena
+  - Ej. grupo socioeconómico, nivel de satisfacción
+  
+**Variables cuantitativas o numéricas**
+- **Intervalar o Escalar**: Clasifica, ordena y establece distancia
+  - Ej. puntaje SIMCE o PAES, año de nacimiento
+- **De razón:** Clasifica, ordena, establece distancia y permite indicar la ausencia total de la propiedad medida
+  - Ej. edad, ingresos
+
+
+&gt; *¿Cómo identificarlo?* Debemos observar los valores posibles de la variable (las alternativas de respuesta)
+
+???
+
+Distintos niveles de medida hacen uso de distintas propiedades de los números al asignarlos a las variables
+
+En las variables intervalares Las categorías están ordenadas y la distancia entre ellas es igual (o conocida).
+
+La mayoría de los fenómenos no son intrinsecamente de un nivel de medida, depende de la operacionalización que decidamos. 
+
+---
+## El nivel de medida puede variar en función de cómo se formuló la pregunta...
+
+.center[
+
+&lt;img src="images/ej_niveles_medicion.png"  width="100%"&gt;
+]
+
+---
+# Medidas de tendencia central y niveles de medida
+
+| Nivel de medida | Moda | Mediana | Media |
+|----------------|------|---------|-------|
+| Nominal        | &lt;center&gt;✔️   |         |       |
+| Ordinal        | &lt;center&gt;✔️   | &lt;center&gt;✔️      |       |
+| Intervalar o De razón     | &lt;center&gt;✔️   | &lt;center&gt;✔️      | &lt;center&gt;✔️    |
+
+---
+# Medidas de asociación (revisadas)
+
+**_Pruebas de hipótesis en función del nivel de medición._**
+
+|  | Nominal dicotómica | Nominal politómica | Ordinal | Intervalar |
+|----------------------------------------|---------|---------|------------|
+| **Nominal dicotómica**   | &lt;center&gt;Chi 2 |  |  |  |
+| **Nominal politómica**   | &lt;center&gt;Chi 2 | &lt;center&gt;Chi 2 |   |  |
+| **Ordinal**   | &lt;center&gt;Chi 2 | &lt;center&gt;Chi 2 | &lt;center&gt;Chi 2 |  |
+| **Intervalar**| &lt;center&gt;Prueba T |  |  | &lt;center&gt;Correlación de Pearson
+
+---
+# Medidas de asociación 
+
+**_Pruebas de hipótesis en función del nivel de medición._**
+
+|  | Nominal dicotómica | Nominal politómica | Ordinal | Intervalar |
+|----------------------------------------|---------|---------|------------|
+| **Nominal dicotómica**   | &lt;center&gt;Chi 2 / &lt;br&gt; *Correlación tetracórica* |  |  |  |
+| **Nominal politómica**   | &lt;center&gt;Chi 2 | &lt;center&gt;Chi 2 |   |  |
+| **Ordinal**   | &lt;center&gt;Chi 2 | &lt;center&gt;Chi 2 | &lt;center&gt;Chi 2 /&lt;br&gt; *Correlación Policórica*|  |
+| **Intervalar**| &lt;center&gt;Prueba T / &lt;br&gt; *Correlación biserial*| &lt;center&gt;*ANOVA* | &lt;center&gt; *Correlación poliserial*| &lt;center&gt;Correlación de Pearson
+
+---
+## Correspondencia entre hipótesis y técnicas de análisis
+
+**Hipótesis descriptivas**
+- Distribución de frecuencias  
+- Medidas de tendencia central (media, mediana, moda)
+  - Se sugieren Intervalos de confianza 
+
+
+**Hipótesis correlacionales**
+- Diferencia de medias (prueba T)  
+- Chi cuadrado
+- Correlación (R de Pearson)  
+
+
+**Hipótesis explicativas**
+- *Estudios experimentales*  
+- *Regresiones* 
+
+
+---
+class: inverse, middle, center, slideInRight
+
+# Profundización en pruebas de asociación: 
+
+# *Tamaños de efecto* 
+---
+## ¿Para qué nos sirve revisar el tamaño de efecto?
+
+&gt; Significancia estadística = ¿existe evidencia de diferencia? 
+Tamaño de efecto = ¿qué tan grande es esa diferencia?
+
+El tamaño de efecto mide la **magnitud** real del fenómeno, no solo si existe.
+
+--
+
+### Ejemplo
+
+- Diferencia = 0.5 puntos → p &lt; 0.001  
+- Diferencia = 10 puntos → p = 0.06  
+
+👉 ¿Cuál es más importante?
+
+---
+## Repasemos el tamaño de efecto en Correlación (r)...
+
+* Varía entre -1 y 1
+* Mientras más cercano a ±1, más fuerte es la relación  
+* Mientras más cercano a 0, más débil es
+
+--
+
+### Interpretación
+- r ~ 0.2 = pequeño
+- r ~ 0.3 = mediano
+- r ≥ 0.5 = grande
+
+--
+
+### Idea clave
+
+&gt; La correlación puede ser significativa, pero eso no implica que sea fuerte o muy relevante
+
+---
+
+class: inverse, middle, center, slideInRight
+
+# Profundización prueba t: 
+
+# *Tamaño de efecto* 
+---
+
+## Tamaño de efecto en prueba t
+
+### ¿Qué estamos comparando?
+
+👉 Promedios entre dos grupos
+
+
+### Tamaño de efecto: d de Cohen
+
+$$
+d = \frac{\bar{x}_1 - \bar{x}_2}{s}
+$$
+
+---
+
+## Parámetros de interpretación
+
+No tiene un valor mínimo y máximo. El signo indica la dirección.
+
+- **d ~ 0.2** → efecto pequeño  
+- **d ~ 0.5** → efecto mediano  
+- **d ≥ 0.8** → efecto grande  
+
+--
+
+### Intuición
+
+&gt; El d de Cohen indica cuántas **desviaciones estándar separan a los grupos**
+
+--
+
+### Visualización conceptual
+
+- d pequeño → distribuciones se superponen mucho
+- d grande → distribuciones más separadas  
+
+
+---
+
+class: inverse, middle, center, slideInRight
+
+# Profundización `\(\color{white}{\Large \chi^2}\)`: 
+
+# *Tamaño de efecto* 
+---
+
+## Tamaño de efecto en chi-cuadrado
+
+### ¿Qué estamos evaluando?
+
+👉 Asociación entre variables categóricas  
+
+
+### Tamaño de efecto: V de Cramér
+
+$$
+V = \sqrt{\frac{\chi^2}{n \cdot (k - 1)}}
+$$
+
+Donde:
+
+- χ² es el valor del estadístico Chi-cuadrado.
+- n es el total de observaciones.
+- k es el menor número entre las filas o columnas de la tabla.
+
+---
+
+## Parámetros de interpretación
+
+Su rango es de 0 a 1.
+
+- **V ~ 0.1** → asociación débil  
+- **V ~ 0.3** → asociación moderada  
+- **V ≥ 0.5** → asociación fuerte  
+
+--
+
+&gt;  V = 0: No hay asociación entre las variables (son totalmente independientes).
+
+&gt; V = 1: Indica una asociación perfecta entre las variables.
+
+--
+&lt;br&gt;
+
+### Clave
+
+* A diferencia de la prueba t, aquí no comparamos promedios, sino patrones de asociación.
+
+---
+class: inverse, middle, center, slideInRight
+
+# Profundización `\(\color{white}{\Large \chi^2}\)`: 
+
+# *Frecuencias esperadas* 
+---
+## ¿Qué estamos comparando en Chi cuadrado?
+
+👉 Frecuencias **observadas** vs **esperadas**
+
+--
+
+### Frecuencia esperada
+
+$$
+E_{ij} = \frac{(Total\ fila_i)(Total\ columna_j)}{N}
+$$
+
+--
+
+&lt;br&gt;
+* Las frecuencias esperadas representan lo que **esperaríamos observar si NO hubiera asociación** entre las variables
+
+---
+## ¿Cómo interpretar los resultados de Chi cuadrado? 
+
+* Se evalúa si la asociación es estadísticamente significativa.
+* Se revisan los valores observados y esperados.
+
+--
+
+### ¿De qué nos sirve observar los valores esperados?
+
+* Nos permiten observar cómo se distribuyen las diferencias entre grupos. 
+* Nos permite identificar qué grupo tiene valores más altos en cada celda.
+
+&gt; Si las frecuencias observadas son muy distintas de las esperadas → hay evidencia de asociación
+
+---
+
+## Ejemplo 1
+
+|                | Baja percepción de desigualdad         | Alta percepción de desigualdad        | Total |
+|----------------|----------------|-----------------|-------|
+| NSE alto        | &lt;center&gt;30 *(25)*      | &lt;center&gt;20 *(25)*       |&lt;center&gt; 50    |
+| NSE bajo        | &lt;center&gt;20 *(25)*      | &lt;center&gt;30 *(25)*       | &lt;center&gt;50    |
+| **Total**      | &lt;center&gt;50             | &lt;center&gt;50              | &lt;center&gt;100   |
+
+---
+
+## Ejemplo 2
+
+|                | Alta motivación     | Baja motivación      | Total |
+|----------------|---------------------|----------------------|-------|
+| Asiste         | &lt;center&gt;40 *(30)*           | &lt;center&gt;20 *(30)*            | &lt;center&gt;60    |
+| No asiste      | &lt;center&gt;10 *(20)*           | &lt;center&gt;30 *(20)*            | &lt;center&gt;40    |
+| **Total**      |&lt;center&gt; 50                  | &lt;center&gt;50                   | &lt;center&gt;100   |
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script src="xaringan_custom/macros.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "countIncrementalSlides": false
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
